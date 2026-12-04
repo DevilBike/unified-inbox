@@ -16,7 +16,7 @@ Get the **LTS** version from <https://nodejs.org> and install it with the defaul
 2. Unzip it somewhere that stays put, for example `Documents\unified-inbox`.
 3. Double-click **Start Unified Inbox.bat**.
    - A small black window opens. Leave it open while you use the app; close it to stop the app.
-   - The app opens in its own window at `http://localhost:8765`.
+   - The app opens in its own window at `http://localhost:8766`.
    - A **Unified Inbox** shortcut is added to your desktop. Use that from now on.
 
 The app opens on Settings. Steps 3 and 4 give you the IDs it asks for.
@@ -44,7 +44,7 @@ on the permissions screen.
 2. Fill it in:
    - Name: Unified Inbox.
    - Supported account types: **Personal Microsoft accounts only**.
-   - Redirect URI: platform **Public client/native (mobile & desktop)**, address `http://localhost:8765/auth/callback`.
+   - Redirect URI: platform **Public client/native (mobile & desktop)**, address `http://localhost:8766/auth/callback`.
 3. **API permissions → Add a permission → Microsoft Graph → Delegated**: add `Mail.ReadWrite`,
    `MailboxSettings.ReadWrite`, `User.Read` and `offline_access`.
 4. Copy the **Application (client) ID** from the Overview page into Settings, and click **Save**.

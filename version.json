@@ -1,7 +1,8 @@
 {
-  "version": "0.4.1",
-  "date": "2026-11-20",
+  "version": "0.4.2",
+  "date": "2026-12-04",
   "changes": [
-    "Signing in now opens in your normal browser, where you're usually already signed in. Approve it there and the app picks it up by itself."
+    "The app now runs at localhost:8766, so it no longer clashes with another app using 8765. Microsoft sign-in setup uses http://localhost:8766/auth/callback.",
+    "The shortcut now goes in your AI Tools folder instead of on the desktop."
   ]
 }

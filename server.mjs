@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Unified Inbox: the local app. Runs only on your PC at http://localhost:8765.
+// Unified Inbox: the local app. Runs only on your PC at http://localhost:8766.
 // It serves the app's screens, handles signing in to Gmail and Outlook (in your normal
 // browser, where you're usually already signed in), keeps your
 // sign-ins and cleanup history in your user folder, and installs updates.
@@ -13,7 +13,7 @@ import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export const DEFAULT_PORT = 8765;
+export const DEFAULT_PORT = 8766;
 export const RESTART_CODE = 75;
 export const REPO_RAW = 'https://raw.githubusercontent.com/DevilBike/unified-inbox/main';
 const APP_DIR = path.dirname(fileURLToPath(import.meta.url));

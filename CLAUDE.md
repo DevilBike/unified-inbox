@@ -2,7 +2,7 @@
 
 A personal Windows desktop app for **cleaning up** several Gmail and Outlook.com inboxes.
 It runs only on the owner's PC: `Start Unified Inbox.bat` runs `server.mjs` (Node, no
-dependencies) on `http://localhost:8765` and opens the screens in an Edge app window.
+dependencies) on `http://localhost:8766` and opens the screens in an Edge app window.
 Reading mail exists to help sorting. There's no writing mail, calendar, contacts or snooze;
 those were removed on purpose in 0.4.0.
 
