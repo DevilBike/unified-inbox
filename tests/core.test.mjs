@@ -67,7 +67,7 @@ test('unknown gmail queries are kept raw, labels outside folders are skipped', (
 test('outlook rules import', () => {
   const { rules } = outlookRulesToRules([
     { displayName: 'Shopping', isEnabled: true, conditions: { senderContains: ['uniqlo'] }, actions: { moveToFolder: 'F1' } },
-    { displayName: '[Unified Inbox] Promotions (2)', conditions: { headerContains: ['List-Unsubscribe'] }, actions: { moveToFolder: 'F1' } },
+    { displayName: '[Inbox Cleanup] Promotions (2)', conditions: { headerContains: ['List-Unsubscribe'] }, actions: { moveToFolder: 'F1' } },
   ], { F1: 'Promotions' });
   assert.equal(rules.length, 1);
   assert.equal(rules[0].actions.moveTo, 'promotions');
@@ -97,7 +97,7 @@ test('compile to gmail filters and outlook rules', () => {
   assert.equal(ruleToGmailQuery(DEFAULT_RULES[4]), 'category:promotions');
   const { rules } = toOutlookRules(DEFAULT_RULES[0], 'FOLDER', 10);
   assert.equal(rules.length, 2);
-  assert.equal(rules[0].displayName, '[Unified Inbox] Receipts (1)');
+  assert.equal(rules[0].displayName, '[Inbox Cleanup] Receipts (1)');
   assert.deepEqual(rules[1].conditions.subjectContains.slice(0, 2), ['receipt', 'invoice']);
   assert.equal(rules[1].sequence, 11);
   assert.deepEqual(toOutlookRules(DEFAULT_RULES[4], 'P').rules[0].conditions, { headerContains: ['List-Unsubscribe'] });

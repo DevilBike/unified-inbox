@@ -165,7 +165,7 @@ export function outlookRulesToRules(outlookRules, folderNames = {}) {
   const rules = [];
   const skipped = [];
   for (const r of outlookRules || []) {
-    const name = String(r.displayName || '').replace(/^\[Unified Inbox\]\s*/, '').replace(/\s*\(\d+\)$/, '');
+    const name = String(r.displayName || '').replace(/^\[(?:Inbox Cleanup|Unified Inbox)\]\s*/, '').replace(/\s*\(\d+\)$/, '');
     const folderId = r.actions?.moveToFolder;
     const folder = folderKeyFromName(folderNames[folderId]) || folderKeyFromName(name);
     if (!folder) { skipped.push({ reason: `Rule “${r.displayName}” doesn't move mail into one of your folders`, detail: '' }); continue; }

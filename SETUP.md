@@ -1,6 +1,6 @@
-# Setting up Unified Inbox
+# Setting up Inbox Cleanup
 
-Unified Inbox runs on your Windows PC. It cleans up several Gmail and Outlook.com
+Inbox Cleanup runs on your Windows PC. It cleans up several Gmail and Outlook.com
 inboxes at once: it sorts old mail into a few folders, lets you read and re-sort
 anything before it moves, and can undo a cleanup.
 
@@ -14,16 +14,16 @@ Get the **LTS** version from <https://nodejs.org> and install it with the defaul
 
 1. On <https://github.com/DevilBike/unified-inbox>, click **Code → Download ZIP**.
 2. Unzip it somewhere that stays put, for example `Documents\unified-inbox`.
-3. Double-click **Start Unified Inbox.bat**.
+3. Double-click **Start Inbox Cleanup.bat**.
    - A small black window opens. Leave it open while you use the app; close it to stop the app.
    - The app opens in its own window at `http://localhost:8766`.
-   - A **Unified Inbox** shortcut is added to your desktop. Use that from now on.
+   - A **Inbox Cleanup** shortcut is added to your desktop. Use that from now on.
 
 The app opens on Settings. Steps 3 and 4 give you the IDs it asks for.
 
 ## 3. Google (for Gmail)
 
-1. Go to <https://console.cloud.google.com> and create a project, for example "Unified Inbox".
+1. Go to <https://console.cloud.google.com> and create a project, for example "Inbox Cleanup".
 2. **APIs & Services → Library**: enable the **Gmail API**.
 3. **APIs & Services → OAuth consent screen** (on newer screens: **Google Auth Platform**):
    - User type **External**. Fill in an app name and your email.
@@ -35,14 +35,14 @@ The app opens on Settings. Steps 3 and 4 give you the IDs it asks for.
 5. Copy the **Client ID** and **Client secret** into the app's Settings, under **Sign-in setup**, and click **Save**.
 
 When you add a Gmail account, Google warns that it "hasn't verified this app". That's
-expected for a personal app. Click **Advanced → Go to Unified Inbox**, then tick every box
+expected for a personal app. Click **Advanced → Go to Inbox Cleanup**, then tick every box
 on the permissions screen.
 
 ## 4. Microsoft (for Outlook.com, Hotmail, Live)
 
 1. Go to <https://portal.azure.com> → **App registrations → New registration**.
 2. Fill it in:
-   - Name: Unified Inbox.
+   - Name: Inbox Cleanup.
    - Supported account types: **Personal Microsoft accounts only**.
    - Redirect URI: platform **Public client/native (mobile & desktop)**, address `http://localhost:8766/auth/callback`.
 3. **API permissions → Add a permission → Microsoft Graph → Delegated**: add `Mail.ReadWrite`,

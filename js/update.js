@@ -18,7 +18,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function installUpdate() {
   const r = await api('update', { method: 'POST' });
   if (!r.restarting) {
-    alert('The update is downloaded. Close the Unified Inbox window and start it again to finish.');
+    alert('The update is downloaded. Close the Inbox Cleanup window and start it again to finish.');
     return;
   }
   // Wait for the app to come back, then load the new screens.

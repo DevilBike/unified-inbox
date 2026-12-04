@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Unified Inbox: the local app. Runs only on your PC at http://localhost:8766.
+// Inbox Cleanup: the local app. Runs only on your PC at http://localhost:8766.
 // It serves the app's screens, handles signing in to Gmail and Outlook (in your normal
 // browser, where you're usually already signed in), keeps your
 // sign-ins and cleanup history in your user folder, and installs updates.
@@ -381,10 +381,10 @@ export function createApp({ port = DEFAULT_PORT, appDir = APP_DIR, dataDir = def
         const watched = results.has(state);
         try {
           const email = await finishSignIn(url.searchParams);
-          if (watched) { results.set(state, { done: true, email, at: Date.now() }); return send(res, 200, donePage(`Signed in to ${email}`, 'You can close this tab. Unified Inbox has it.', true), 'text/html; charset=utf-8'); }
+          if (watched) { results.set(state, { done: true, email, at: Date.now() }); return send(res, 200, donePage(`Signed in to ${email}`, 'You can close this tab. Inbox Cleanup has it.', true), 'text/html; charset=utf-8'); }
           return redirect(res, `/#/settings?added=${encodeURIComponent(email)}`);
         } catch (e) {
-          if (watched) { results.set(state, { done: true, error: e.message, at: Date.now() }); return send(res, 200, donePage('Sign-in didn’t finish', `${e.message} Go back to Unified Inbox and try again.`, false), 'text/html; charset=utf-8'); }
+          if (watched) { results.set(state, { done: true, error: e.message, at: Date.now() }); return send(res, 200, donePage('Sign-in didn’t finish', `${e.message} Go back to Inbox Cleanup and try again.`, false), 'text/html; charset=utf-8'); }
           return redirect(res, `/#/settings?signin_error=${encodeURIComponent(e.message)}`);
         }
       }
@@ -410,7 +410,7 @@ export function createApp({ port = DEFAULT_PORT, appDir = APP_DIR, dataDir = def
 
 function donePage(title, text, ok) {
   const e = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Unified Inbox</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0F1115;color:#E7E9EE;font:16px/1.5 system-ui,sans-serif}main{max-width:440px;padding:32px;border:1px solid #232733;border-radius:14px;background:#171A21;text-align:center}h1{font-size:20px;margin:0 0 8px;color:${ok ? '#7FE0C6' : '#FFB4A3'}}p{margin:0;color:#C9CDD6}</style></head>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Inbox Cleanup</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0F1115;color:#E7E9EE;font:16px/1.5 system-ui,sans-serif}main{max-width:440px;padding:32px;border:1px solid #232733;border-radius:14px;background:#171A21;text-align:center}h1{font-size:20px;margin:0 0 8px;color:${ok ? '#7FE0C6' : '#FFB4A3'}}p{margin:0;color:#C9CDD6}</style></head>
 <body><main><h1>${e(title)}</h1><p>${e(text)}</p></main>${ok ? '<script>setTimeout(()=>window.close(),1500)</script>' : ''}</body></html>`;
 }
 
@@ -444,7 +444,7 @@ async function main() {
     // Already running: just bring up the window.
     try {
       const r = await fetch(`http://127.0.0.1:${port}/api/ping`, { headers: { 'X-Inbox': '1' } });
-      if ((await r.json()).app === 'unified-inbox') { console.log('Unified Inbox is already running.'); if (open) openBrowser(origin); process.exit(0); }
+      if ((await r.json()).app === 'unified-inbox') { console.log('Inbox Cleanup is already running.'); if (open) openBrowser(origin); process.exit(0); }
     } catch { /* something else has the port */ }
     console.error(`Port ${port} is taken by another program. Close it, or set UNIFIED_INBOX_PORT.`);
     process.exit(1);
@@ -454,7 +454,7 @@ async function main() {
   v6.on('error', () => {}); // no IPv6 here; 127.0.0.1 is enough
   server.listen(port, '127.0.0.1', () => {
     v6.listen(port, '::1');
-    console.log(`Unified Inbox is running at ${origin}`);
+    console.log(`Inbox Cleanup is running at ${origin}`);
     console.log(`Your sign-ins and cleanup history are kept in ${defaultDataDir()}`);
     console.log('Leave this window open while you use the app. Close it to stop the app.');
     if (open) openBrowser(origin);

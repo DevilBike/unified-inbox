@@ -208,7 +208,7 @@ test('updates: check, then swap in the new files', async () => {
 });
 
 test('path and version helpers', () => {
-  for (const ok of ['index.html', 'js/ui/mail.js', 'Start Unified Inbox.bat']) assert.ok(safeAppPath(ok), ok);
+  for (const ok of ['index.html', 'js/ui/mail.js', 'Start Inbox Cleanup.bat']) assert.ok(safeAppPath(ok), ok);
   for (const bad of ['../x', '/etc/passwd', 'js//x.js', '.git/config', 'js/.hidden', 'C:\\x', '']) assert.ok(!safeAppPath(bad), bad);
   assert.ok(newer('0.10.0', '0.9.9'));
   assert.ok(!newer('0.4.0', '0.4.0'));

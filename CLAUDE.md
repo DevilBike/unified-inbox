@@ -1,7 +1,7 @@
-# Working on Unified Inbox
+# Working on Inbox Cleanup
 
 A personal Windows desktop app for **cleaning up** several Gmail and Outlook.com inboxes.
-It runs only on the owner's PC: `Start Unified Inbox.bat` runs `server.mjs` (Node, no
+It runs only on the owner's PC: `Start Inbox Cleanup.bat` runs `server.mjs` (Node, no
 dependencies) on `http://localhost:8766` and opens the screens in an Edge app window.
 Reading mail exists to help sorting. There's no writing mail, calendar, contacts or snooze;
 those were removed on purpose in 0.4.0.
@@ -34,7 +34,7 @@ GitHub issues whose titles start with `[Claude]`.
   2. `version.json` → `version`, `date`, and a short plain-English `changes` list
   3. `package.json` → `version`
   4. Run `npm run files` (regenerates `files.json`, the list the updater downloads); the tests fail if it's stale.
-- Avoid changing `Start Unified Inbox.bat` unless needed. It is running while updates are installed. Keep it CRLF.
+- Avoid changing `Start Inbox Cleanup.bat` unless needed. It is running while updates are installed. Keep it CRLF.
 
 ## Map
 

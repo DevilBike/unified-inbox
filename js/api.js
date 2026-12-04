@@ -1,6 +1,6 @@
 // Talks to the local app (server.mjs) running on this PC.
 export class AppOffline extends Error {
-  constructor() { super('The app has stopped. Start it again with “Start Unified Inbox”.'); this.name = 'AppOffline'; }
+  constructor() { super('The app has stopped. Start it again with “Start Inbox Cleanup”.'); this.name = 'AppOffline'; }
 }
 
 export async function api(path, { method = 'GET', body } = {}) {

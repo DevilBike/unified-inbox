@@ -1,4 +1,4 @@
-# Unified Inbox
+# Inbox Cleanup
 
 A small Windows app for cleaning up several Gmail and Outlook.com inboxes at once.
 

@@ -1,7 +1,7 @@
 // Turn app rules into provider-side rules so mail is sorted even when the app
 // is closed: Gmail filters and Outlook inbox rules.
 
-export const OUTLOOK_RULE_PREFIX = '[Unified Inbox] ';
+export const OUTLOOK_RULE_PREFIX = '[Inbox Cleanup] ';
 
 function quote(v) {
   return /\s|[()]/.test(v) ? `"${v.replace(/"/g, '')}"` : v;

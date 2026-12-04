@@ -1,8 +1,9 @@
 {
-  "version": "0.4.2",
+  "version": "0.4.3",
   "date": "2026-12-04",
   "changes": [
-    "The app now runs at localhost:8766, so it no longer clashes with another app using 8765. Microsoft sign-in setup uses http://localhost:8766/auth/callback.",
-    "The shortcut now goes in your AI Tools folder instead of on the desktop."
+    "The app is now called Inbox Cleanup. Rules it writes to Gmail and Outlook are labelled \"[Inbox Cleanup]\".",
+    "It runs at localhost:8766, so it no longer clashes with another app using 8765.",
+    "The shortcut goes in your AI Tools folder instead of on the desktop."
   ]
 }
